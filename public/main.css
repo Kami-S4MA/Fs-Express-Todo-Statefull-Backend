@@ -1,0 +1,115 @@
+.body {
+  margin: 0;
+  display: flex;
+  justify-content: center; 
+  display: flex;
+	align-items: center;
+	height: 100vh;
+	width: 100vw;
+	background-color: rgb(174, 183, 176);
+  
+}
+.container{
+  display: flex; 
+  flex-direction: column;
+  width: 30vw;
+  padding: 1rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-radius: 16px;
+  border: 1px solid grey;
+  height: 80vh;  
+	background-color: rgb(66, 103, 171);
+}
+
+h1{
+	color: white;
+	font-size: 3rem;
+}
+
+hr{
+  border: none;
+  height: 2px;
+  width: 100%;
+	background-color: gray;
+	margin-bottom: 1rem;
+}
+
+.form{
+	width: 100%;
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+
+#input{
+	flex: auto;
+	height: 2.5rem;
+	padding-left: 1rem;
+}
+
+#submit{
+	width: 5rem;
+	font-size: large;
+	background-color: green;
+	color: white;
+}
+
+.delete{
+	color: red;
+	/* display: none; */
+	opacity: 0;
+	margin-top: auto;
+	margin-bottom: auto;
+	font-size: x-large;
+}
+
+.item:hover .delete{
+	opacity: 100%;
+}
+
+.item:hover {
+	background-color: rgb(235, 228, 228);
+}
+
+#todo-list{
+	border-radius: 16px;
+  border: 1px solid grey;
+	flex: auto;
+
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	padding: 1.5rem;
+	padding-inline: 1REM;
+
+	overflow-y: auto;
+	background-color: white;
+}
+
+.item{
+	display: flex;
+	gap: 8px;
+	padding-inline: 1.5rem;
+	border-radius: 8px;
+}
+
+p{
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.item-done p{
+	text-decoration: line-through;
+	color: grey;
+}
+
+.item p{
+	margin-right: auto;
+	font-size: larger;
+}
+
+input[type="checkbox"] {
+  transform: scale(2);
+  margin: 10px;
+}
