@@ -23,23 +23,23 @@ app.get('/health', (req,res) => {
 });
 
 
-app.get(`${TODO_PATH}/`, (req, res) => {
-  res.status(200).send(repository.getAllTodos())
+app.get(`${TODO_PATH}/`, async (req, res) => {
+  res.status(200).send(await repository.getAllTodos())
 });
 
 
-app.post(`${TODO_PATH}/`, (req, res) => {
+app.post(`${TODO_PATH}/`, async (req, res) => {
   const{todo} = req.body
-  let newTodo = repository.save({"todo":todo, "checked":false})
+  let newTodo = await repository.save({"todo":todo, "checked":false})
 
   res.status(201).send(newTodo)
 })
 
-app.delete(`${TODO_PATH}/:todoid`, (req,res) => {
+app.delete(`${TODO_PATH}/:todoid`, async (req,res) => {
 
   const{todoid} = req.params
 
-  const deleted = repository.deleteTodoById(todoid)
+  const deleted = await repository.deleteTodoById(todoid)
 
   if (!deleted) 
     res.status(404).send("Todo with given id not present")
@@ -48,18 +48,18 @@ app.delete(`${TODO_PATH}/:todoid`, (req,res) => {
   
 })
 
-app.patch(`${TODO_PATH}/:todoid`, (req,res) => {
+app.patch(`${TODO_PATH}/:todoid`, async (req,res) => {
   const{todoid} = req.params
   const{todo, checked} = req.body
 
-  const savedTodo = repository.findTodoById(parseInt(todoid))
+  const savedTodo = await repository.findTodoById(parseInt(todoid))
 
   if (!savedTodo) return res.status(404).end()
 
   savedTodo.todo = todo ?? savedTodo.todo
   savedTodo.checked = checked ?? savedTodo.checked
 
-  const updatedTodo = repository.save(savedTodo)
+  const updatedTodo = await repository.save(savedTodo)
   res.status(200).send(updatedTodo)
 
 })
