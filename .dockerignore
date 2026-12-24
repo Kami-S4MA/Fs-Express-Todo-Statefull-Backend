@@ -1,0 +1,18 @@
+# Ignore dependencies & build outputs
+node_modules/
+dist/
+build/
+
+# Ignore version control & environment secrets
+.git
+.env
+.env.*
+
+# Ignore logs & markdown files anywhere in the project
+**/*.log
+**/*.md
+
+# Exception: keep README.md even though *.md is ignored above
+!README.md
+
+data.txt
